@@ -1,29 +1,21 @@
 # Assignment 2 - Expenses API with Express (MVC)
 
-The Expenses API from Assignment 1, rebuilt with Express 5 in an MVC structure with custom middleware. Data is stored in `data/expenses.json`.
-
-## Student
-
-| | |
-|---|---|
-| Full name | Aisyerik Yerbol |
-| Group | SE-2536 |
-| Last digit of student ID | 9 |
-| Variant | 9 - Expenses (`/api/expenses`, filter by `category`) |
-
-GitHub repository: <PASTE YOUR REPOSITORY LINK HERE>
+The Expenses API from Assignment 1, rebuilt with Express 5 in an MVC structure with custom middleware.
+#
+- Full name: Aisyerik Yerbol 
+- Group: SE-2536 
+- Last digit of student ID: 9 
+- Variant  9 - Expenses (`/api/expenses`, filter by `category`)
 
 ## Install and run
 
 Requires Node.js 22 or newer.
 
 ```bash
-npm install        # installs Express 5, the only package
-npm start          # runs the server on http://localhost:3000
-npm run dev        # same, but restarts on file changes (node --watch)
+npm install      
+npm start          
+npm run dev        
 ```
-
-Set another port with the `PORT` environment variable, for example `PORT=4000 npm start`.
 
 ## Endpoints
 
@@ -60,7 +52,7 @@ postman/assignment2.postman_collection.json
 
 ## What Express replaced
 
-Compared with Assignment 1 (built-in `http` module only), Express now does these things for me:
+Compared with Assignment 1, Express now does these things for me:
 
 1. **Routing:** `router.route('/:id').get(...).put(...)` replaced my `matchPath` and `findRoute` functions, which split the path by hand and looked for `:id`.
 2. **Reading the request body:** `express.json()` replaced my `readBody` and `parseBody` functions that collected the stream chunks and called `JSON.parse`.
@@ -75,4 +67,4 @@ Import `postman/assignment2.postman_collection.json` (Collection v2.1) into Post
 
 ## AI usage statement
 
-I used Claude (Anthropic) to generate the first version of the code, the README and the Postman collection from the assignment text, and to test the server with curl and Postman. I reviewed the code and can explain it.
+I used Claude to explain the requirements of the assignment and showed me examples. Also, It helps me understand how to work with express in node.js. 

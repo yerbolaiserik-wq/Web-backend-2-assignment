@@ -3,14 +3,13 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { DATA_FILE } = require('../config');
 
-// ---------- Reading and writing the data file ----------
+// Reading and writing the data file 
 
 async function writeAll(expenses) {
   await fs.mkdir(path.dirname(DATA_FILE), { recursive: true });
   await fs.writeFile(DATA_FILE, JSON.stringify(expenses, null, 2));
 }
 
-// If the file does not exist yet, it is created with [].
 async function readAll() {
   try {
     const text = await fs.readFile(DATA_FILE, 'utf8');
@@ -24,7 +23,7 @@ async function readAll() {
   }
 }
 
-// ---------- Data operations (they return null when the id is not found) ----------
+//Data operations 
 
 async function findAll(category) {
   const expenses = await readAll();
@@ -60,7 +59,7 @@ async function create(data) {
   return expense;
 }
 
-// Replaces all fields (PUT). The id and createdAt stay the same.
+// Replaces all fields.
 async function replace(id, data) {
   const expenses = await readAll();
   const index = expenses.findIndex((item) => item.id === id);
@@ -110,7 +109,6 @@ async function update(id, data) {
   return expense;
 }
 
-// Returns true if the expense was deleted, false if the id was not found.
 async function remove(id) {
   const expenses = await readAll();
   const index = expenses.findIndex((item) => item.id === id);
@@ -123,13 +121,12 @@ async function remove(id) {
   return true;
 }
 
-// ---------- Validation rules for an expense ----------
+// Validation rules for an expense 
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim() !== '';
 }
 
-// A date is valid if it looks like YYYY-MM-DD and is a real day (so 2026-02-30 is rejected).
 function isValidDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
@@ -141,8 +138,7 @@ function isValidDate(value) {
   return date.toISOString().slice(0, 10) === value;
 }
 
-// Returns a list of all problems found (an empty list means the body is valid).
-// For POST and PUT every field is required. For PATCH (isPatch = true) only the fields sent are checked.
+// Returns a list of all problems(just like java exception).
 function validate(body, isPatch) {
   const errors = [];
 

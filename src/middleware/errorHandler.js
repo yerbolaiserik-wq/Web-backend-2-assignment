@@ -1,8 +1,6 @@
-// The only place where errors are turned into responses.
-// Express knows this is an error handler because it has four arguments, and it must be registered last.
-// In Express 5, errors thrown in async functions reach this handler automatically.
+// This place for error to messages and logging.
+// Express knows this is error handler middleware
 function errorHandler(err, req, res, next) {
-  // express.json() sets this type when the body is not valid JSON.
   if (err.type === 'entity.parse.failed') {
     res.status(400).json({
       error: { status: 400, message: 'Invalid JSON in request body' },
@@ -10,7 +8,6 @@ function errorHandler(err, req, res, next) {
     return;
   }
 
-  // The real error (with the stack trace) is logged on the server only.
   console.error(err);
 
   if (res.headersSent) {

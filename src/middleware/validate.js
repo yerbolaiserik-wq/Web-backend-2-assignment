@@ -1,7 +1,6 @@
 const expenseModel = require('../models/expense.model');
 
-// Creates a middleware that checks req.body with the rules from the model.
-// validate(false) requires every field (POST, PUT); validate(true) checks only the fields sent (PATCH).
+// checks req.body with the rules from the model.
 function validate(isPatch) {
   return (req, res, next) => {
     const body = req.body;

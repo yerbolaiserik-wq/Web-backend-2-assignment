@@ -9,7 +9,6 @@ const expensesRoutes = require('./routes/expenses.routes');
 
 const app = express();
 
-// Middleware runs in the order it is registered, so the order below matters.
 app.use(requestId);
 app.use(logger);
 app.use(express.json());

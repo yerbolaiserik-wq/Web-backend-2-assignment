@@ -1,7 +1,7 @@
 const { BASE_PATH } = require('../config');
 const expenseModel = require('../models/expense.model');
 
-// Controllers are async functions. If one of them throws, Express 5 sends the error to the error handler.
+// Functions returns 200, 201, 204, or 404 with the appropriate data or error message.
 
 function sendNotFound(res) {
   res.status(404).json({

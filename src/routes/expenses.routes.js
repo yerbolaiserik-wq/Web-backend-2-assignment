@@ -5,7 +5,6 @@ const methodNotAllowed = require('../middleware/methodNotAllowed');
 
 const router = express.Router();
 
-// This router is mounted at /api/expenses in app.js, so '/' here means /api/expenses.
 router
   .route('/')
   .get(controller.listExpenses)
