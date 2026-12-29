@@ -67,4 +67,4 @@ Import `postman/assignment2.postman_collection.json` (Collection v2.1) into Post
 
 ## AI usage statement
 
-I used Claude to explain the requirements of the assignment and showed me examples. Also, It helps me understand how to work with express in node.js. 
+I used Claude to explain the requirements of the assignment and showed me examples, how it works. Also, It helps me understand how to work with express in node.js. 
